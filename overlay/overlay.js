@@ -95,10 +95,10 @@ function adchangeFontsize(element, data) {
     if (data.length >= 12) {
         element.style.fontFamily = font;
     } else {
+
         element.style.fontFamily = "";
     }
 }
-
 
 function updateOverlay(data) {
 

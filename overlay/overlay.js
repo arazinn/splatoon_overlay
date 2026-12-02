@@ -73,12 +73,41 @@ function updateLamps(container, wins, seriesFormat, reverse = false) {
     }
 }
 
+function adjustFontSize(element) {
+
+    const maxSize = 23;
+    const minSize = 10;
+
+    let fontSize = maxSize;
+
+    element.style.fontSize = `${fontSize}px`;
+
+    while (
+        element.scrollWidth > element.clientWidth &&
+        fontSize > minSize
+    ) {
+        fontSize--;
+        element.style.fontSize = `${fontSize}px`;
+    }
+}
+function adchangeFontsize(element, data) {
+    const font = '"Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif';
+    if (data.length >= 12) {
+        element.style.fontFamily = font;
+    } else {
+        element.style.fontFamily = "";
+    }
+}
+
+
 function updateOverlay(data) {
 
     // 大会情報
     elements.eventName.textContent = data.event_name;
     elements.roundName.textContent = data.round_name;
-
+      // 大会名の文字サイズ調整
+    adjustFontSize(elements.eventName);
+    adchangeFontsize(elements.eventName, data.eventName)
     // 試合情報
     elements.mode.textContent = data.mode;
     elements.stage.textContent = data.stage;
